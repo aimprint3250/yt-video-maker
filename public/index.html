@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yt-video-maker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d8503c'/%3E%3Cpath d='M13 10.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">yt-video-maker</div>
+  <div class="sub">画像 + 音声 → YouTube用 MP4</div>
+</header>
+
+<main class="wrap">
+
+  <section class="col">
+    <div class="zones">
+
+      <section class="zone" id="imgZone">
+        <div class="zhead"><h2>画像</h2><span id="imgCount" class="count">0</span></div>
+        <div class="zdrop">
+          <div class="zdrop-title">画像をドロップ</div>
+          <div class="zdrop-hint">クリックして選択　png jpg webp heic</div>
+        </div>
+        <ul id="imgList" class="items"></ul>
+        <p class="note" id="imgNote" hidden>上から順に、音声の長さを等分して切り替わります</p>
+        <input id="imgPicker" type="file" multiple accept="image/*" hidden>
+      </section>
+
+      <section class="zone" id="audZone">
+        <div class="zhead"><h2>音声</h2><span id="audCount" class="count">0</span></div>
+        <div class="zdrop">
+          <div class="zdrop-title">音声をドロップ</div>
+          <div class="zdrop-hint">クリックして選択　mp3 wav m4a flac</div>
+        </div>
+        <ul id="audList" class="items"></ul>
+        <p class="note" id="audNote" hidden>上から順に連結されます</p>
+        <input id="audPicker" type="file" multiple accept="audio/*,video/mp4,video/quicktime" hidden>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="col side">
+    <div class="panel">
+      <h2>設定</h2>
+
+      <label class="field">
+        <span>解像度</span>
+        <select id="resolution">
+          <option value="1080p" selected>1080p (1920×1080)</option>
+          <option value="1440p">1440p (2560×1440)</option>
+          <option value="2160p">4K (3840×2160)</option>
+          <option value="720p">720p (1280×720)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>画面の埋め方</span>
+        <select id="fit">
+          <option value="blur" selected>余白をぼかし背景で埋める</option>
+          <option value="black">余白は黒帯</option>
+          <option value="cover">画面いっぱい（はみ出しは切る）</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>フレームレート</span>
+        <select id="fps">
+          <option value="30" selected>30 fps</option>
+          <option value="25">25 fps</option>
+          <option value="24">24 fps</option>
+        </select>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="normalize" checked>
+        <span>音量をYouTube基準に揃える<em>−14 LUFS / TP −1.5dB</em></span>
+      </label>
+
+      <label class="field">
+        <span>ファイル名</span>
+        <input id="outName" type="text" placeholder="画像名から自動" autocomplete="off">
+      </label>
+
+      <button id="render" class="primary" disabled>動画を作る</button>
+      <p id="hint" class="hint">画像と音声を入れてください</p>
+    </div>
+
+    <div id="progressPanel" class="panel" hidden>
+      <h2>処理中</h2>
+      <div class="barouter"><div id="barfill" class="barfill"></div></div>
+      <div class="prow"><span id="stage">準備中</span><span id="pct">0%</span></div>
+      <button id="cancel" class="ghost">中止</button>
+    </div>
+
+    <div id="errorPanel" class="panel error" hidden>
+      <h2>エラー</h2>
+      <pre id="errorMsg"></pre>
+      <button id="errClose" class="ghost">閉じる</button>
+    </div>
+  </section>
+
+</main>
+
+<section id="result" class="result" hidden>
+  <video id="preview" controls playsinline></video>
+  <div class="rmeta">
+    <div class="rname" id="rname"></div>
+    <div class="rinfo" id="rinfo"></div>
+    <div class="ractions">
+      <a id="download" class="primary" download>ダウンロード</a>
+      <button id="reveal" class="ghost">Finderで表示</button>
+      <button id="again" class="ghost">続けて作る</button>
+    </div>
+  </div>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>
